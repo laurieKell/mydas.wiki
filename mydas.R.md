@@ -101,7 +101,7 @@ mse1=mseXSA(om,
 ## ------------------------------------------------------------------------
 ### Stochasticity
 library(popbio)
-nits = 1
+nits = 100
 set.seed(1234)
 srDev = FLife:::rlnoise(nits,FLQuant(0, dimnames = list(year = 1:100)), 0.2, b = 0.0)
 
@@ -121,7 +121,7 @@ for (i in seq(dim(scen)[1])){
   lh=iter(lh,seq(nits))
   
 res = mydas:::mseSBTD(om,eq, control = with(scen[i,],
-     c(k1 = k1, k2 = k2, gamma = gamma)),
+     FLPar(c(k1 = k1, k2 = k2, gamma = gamma))),
      start = 60, end = 100, srDev = srDev, uDev = uDev)
 
 empD = rbind(empD, 
