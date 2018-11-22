@@ -121,12 +121,12 @@ for (i in seq(dim(scen)[1])){
   lh=iter(lh,seq(nits))
   
 res = mydas:::mseSBTD(om,eq, control = with(scen[i,],
-     FLPar(c(k1 = k1, k2 = k2, gamma = gamma))),
+     FLPar(c(k1=k1, k2=k2, gamma = gamma))),
      start = 60, end = 100, srDev = srDev, uDev = uDev)
 
 empD = rbind(empD, 
  cbind(scen=i,stock=scen[i,"stock"],
- k1r = scen[i,"k1"], k2 = scen[i,"k2"], 
+ k1=scen[i,"k1"], k2=scen[i,"k2"], 
  gamma = scen[i,"gamma"], 
  mydas:::omSmry(res, eq, lh)))
 }
