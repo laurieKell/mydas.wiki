@@ -14,35 +14,50 @@ devtools::install_github("lauriekell/mydas", subdir="pkgs/mydas")
 
 # Quick Start
 
-## Operating Model Conditioning
-Load up fishbase database
+## Load Libraries
 ```{r}
-
 library(plyr)
-library(FLife)
+library(reshape)
+library(ggplot2)
+
+library(FLCore)
+library(FLasher)
 library(FLBRP)
 
+library(FLife)
+library(mydas)
+```
+
+## Operating Model Conditioning
+Load fishbase database
+```{r}
 load(url("https://github.com//fishnets//fishnets//blob//master//data//fishbase-web//fishbase-web.RData?raw=True"))
 ```
-Subset data for turbot
-```{r}
-lh = subset(fb,species == "Psetta maxima")
 
-names(lh)[c(14:17)] = c("l50","l50min","l50max","a50")
-lh = lh[,c("species","linf","k","t0","a","b","a50","l50","l50min","l50max")]
-
-lh = apply(lh[,-1],2, mean, na.rm = T)
-```
-Create FLPar object and fill in missing parameters
+Get data for turbot
 ```{r}
-lh = FLPar(lh)
+lh=subset(fb,species=="Psetta maxima")
+
+names(lh)[c(14,17)] = c("l50","a50")
+lh=lh[,c("species","linf","k","t0","a","b","a50","l50")]
+
+head(lh)
 ```
 
-The lhPar method is then used to derive the parameters for natural mortality-at-age, based on Gislason et
+The life history parameters are used to derive the parameters for natural mortality-at-age, based on Gislason et
 al. (2008), and default parameters and relationships for selection pattern and stock recruitment.
+
+First create an FLPar object
+```{r}
+lh=as(lh,"FLPar")
 ```
-par = lhPar(lh)
+and then fill in missing values
 ```
+par=lhPar(lh)
+
+par
+```
+
 The parameters are then used by lhEql to simulate the equilibrium dynamics by combining the spawner/yield
 per recruit relationships with a stock recruitment relationship.
 ```{r}
