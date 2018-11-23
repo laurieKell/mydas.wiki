@@ -53,7 +53,7 @@ lh=as(lh,"FLPar")
 ```
 and then fill in missing values
 ```
-par=lhPar(lh)
+par=as(lh,"FLPar")
 
 par
 ```
