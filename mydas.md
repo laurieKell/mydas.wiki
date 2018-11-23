@@ -39,7 +39,7 @@ Get data for turbot
 lh=subset(fb,species=="Psetta maxima")
 
 names(lh)[c(14,17)] = c("l50","a50")
-lh=lh[,c("species","linf","k","t0","a","b","a50","l50")]
+lh=lh[,c("linf","k","t0","a","b","a50","l50")]
 
 head(lh)
 ```
@@ -50,10 +50,12 @@ al. (2008), and default parameters and relationships for selection pattern and s
 First create an FLPar object
 ```{r}
 lh=as(lh,"FLPar")
+
+par
 ```
 and then fill in missing values
 ```
-par=as(lh,"FLPar")
+par=lhPar(lh)
 
 par
 ```
@@ -73,11 +75,10 @@ exploited, F increased until the stock was overfished and then fishing pressure 
 stock biomass was greater than BMSY.
 ```{r}
 library(FLasher)
-gTime = round(FLife:::genTime(FLPar(par)))
 
 eq@fbar = refpts(eq)["msy","harvest"]%*%FLQuant(c(rep(.1,19),
                                               seq(.1,2,length.out = 30),
-                                              seq(2,1.0,length.out = gTime)[-1],
+                                              seq(2,1.0,length.out = 10),
                                               rep(1.0,61)))[,1:105]
 
 om = as(eq,"FLStock")
