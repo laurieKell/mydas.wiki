@@ -171,20 +171,13 @@ srDev = FLife:::rlnoise(nits,FLQuant(0, dimnames = list(year = 1:100)), 0.2, b =
 uDev = FLife:::rlnoise(nits, FLQuant(0, dimnames = list(year = 1:100)), 0.3, b  = 0.0)
 
 ## MSE for Derivative empirical MP
-scen = expand.grid(stock = c("turbot")[1],
-                 k1 = seq(0.2,0.8,0.2),k2 = seq(0.2,0.8,0.2), gamma = seq(0.75,1.25,0.25),
-                 stringsAsFactors = FALSE)
-library(reshape)
-empD=NULL
-for (i in seq(dim(scen)[1])){
+
+om=iter(om,1)
+eq=iter(eq,1)
   
-  om=iter(om,seq(nits))
-  eq=iter(eq,seq(nits))
-  lh=iter(lh,seq(nits))
-  
-res = mydas:::mseSBTD(om,eq, control = with(scen[i,],
-     FLPar(c(k1=k1, k2=k2, gamma=gamma))),
-     start = 60, end = 100, srDev = srDev, uDev = uDev)
+res=mydas:::mseSBTD(om,eq, 
+                    control=FLPar(c(k1=0.5,k2=0.5,gamma=1)),
+              start=60, end=100, srDev=srDev, uDev=uDev)
 
 empD = rbind(empD, 
  cbind(scen=i,stock=scen[i,"stock"],
