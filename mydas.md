@@ -290,50 +290,6 @@ ggplot(mpb,aes(as.factor(year), fbar/msy_harvest,fill=as.factor(btrig)))+
 ## Running in Parallel
 
 
-```{r}
-library(FLCore)
-library(FLasher)
-library(FLBRP)
-library(mydas)
-
-library(doParallel)
-library(foreach)
-
-library(googledrive)
-
-fls=drive_find()
-drive_download("ray.RData",path="ray.RData")
-load("ray.RData")
-
-### Stochasticity
-nits=dim(om)[6]
-set.seed(1234)
-srDev=FLife:::rlnoise(nits,FLQuant(0,dimnames=list(year=1:100)),0.2,b=0.0)
-
-### OEM
-uDev =FLife:::rlnoise(nits,FLQuant(0,dimnames=list(year=1:100)),0.3,b=0.0)
-
-## MSE for Derivate empirical MP
-scen=expand.grid(k1=seq(0.2,1.0,0.8),k2=seq(0.2,1.0,0.8),gamma=seq(1,2),
-                 stringsAsFactors=FALSE)
-
-registerDoParallel(4)
-mseSBTD=mydas:::mseSBTD
-empD<-foreach(i=(seq(dim(scen)[1])), 
-              .combine=rbind,
-              .multicombine=TRUE,
-              .packages=c("FLCore","FLasher","FLBRP","FLife","plyr","reshape")) %dopar%{
-                
-               omRes=mseSBTD(om,eq,control=with(scen[i,],c(k1=k1,k2=k2,gamma=gamma)),start=60,end=100,
-                             srDev=srDev,uDev=uDev)
-
-               res  =cbind(scen=i,k1=scen[i,"k1"],k2=scen[i,"k2"],gamma=scen[i,"gamma"],
-                            omSmry(omRes,eq,lh))
-                
-               res}
-
-dbWriteTable(con1, "empd", empD, append=!TRUE, overwrite=TRUE)
-```
 
 # Supplementary Material
 
