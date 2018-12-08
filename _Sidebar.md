@@ -16,7 +16,7 @@
 
 # R Packages
 
-[mydas](https://github.com/laurieKell/mydas/wiki/mydas), [(code)](https://github.com/laurieKell/mydas/wiki/mydas.R) 
+[mydas](https://github.com/laurieKell/mydas-pkg/wiki)
 
 [FLife](https://github.com/laurieKell/FLife/wiki/FLife)
 
