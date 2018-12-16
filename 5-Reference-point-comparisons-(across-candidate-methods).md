@@ -1,33 +1,4 @@
-Once reference points have been identified, their performance should be evaluated through simple Management Strategy Evaluation (MSE).    
-
-Before conducting the MSE simulation tests were conducted to select the best performing methods identified under [Task 3](https://github.com/laurieKell/mydas/wiki/3-Method-and-simulation-framework-development-and-implementation). 
-
-
-## Stock Assessment Methods
-
-The stock assessment methods that take these data as inputs have been selected, based on a review of simulation work already conducted (e.g. by ICES); namely
- 
-## Management Procedure
-
-The assessment methods selected were catch only (bd-sra), catch and indices of abundance (mpb), length frequency (LPSPR) and mean size (MLZ) and a Cat 1 VPA based method.
-
-In addition a number of emprirical, i.e. model free MPs were also tested.
-
-The methods were run as part of a MP, i.e. for a set of pre-agreed data, choice of reference points and Harvest Control Rule using the 7 OMs.
- 
-## Operating Models
-
-OM conditioning was conducted using [FLife](https://github.com/laurieKell/mydas/blob/master/tasks/task5/R/FLife-OM.pdf) under Tasks [3](https://github.com/laurieKell/mydas/wiki/3-Method-and-simulation-framework-development-and-implementation) and [4](https://github.com/laurieKell/mydas/wiki/4-Method-performance-appraisal).
-
-###  Observation Error Model
-
-The OEM mimic the types of data currently required for each assessment method. In addition the types of a data that could be made available in the future, i.e. to show how to reduce risk by reducing uncertainty. 
-
-The simulated datasets are
-
-+ Catch by year
-+ Indices of abundance, both fishery dependent and independent
-+ Mean size and length frequency Once reference points have been identified, their performance will be evaluated through simple Management Strategy Evaluation (MSE). 
+Once reference points have been identified, their performance will be evaluated through simple Management Strategy Evaluation (MSE). 
 
 # Work plan
 
@@ -53,6 +24,4 @@ MSE will evaluate rules of the form C<sub>t+1</sub>=C<sub>t-1</sub>rfb. Initiall
 + Once the “best” performing methods have been identified then a series of Operating Models will be agreed to evaluate the performance of the methods as part of a Management Procedure using MSE. Based on the simulations set up MPs of the form Ct+1=Ctrfb, where individual rules are tested first, i.e. the 2/3 rule for catch (r), proxies for F/FMSY based on length, and Harvest Control Rules based on BMSY proxies (b). Evaluate the individual rules rules that combine them.
 + The MPs evaluated will be of the form C[t+1]=C[t-1]rfb. (Fischer et al., in prep). This would be done by evaluate rules of the form C[t+1]=C[t-1]rfb. Initially rules based on an index of relative abundance (r) and length or Z (f) would be evaluated separately then the benefits of combined rules evaluated.
 + To perform the VoI analysis the benefits of improved data collection and knowledge will be evaluated as part of the MSE.
-
-## Evaluation
 
