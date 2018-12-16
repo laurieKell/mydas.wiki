@@ -1,6 +1,6 @@
 Once reference points have been identified, their performance will be evaluated through simple Management Strategy Evaluation (MSE). 
 
-# Work plan
+# Objectives
 
 + A range of stock assessment models, reflecting the available data, will be fitted for each case study, and the goodness of fit evaluated (e.g., residual analysis, prediction skill).
 + A review of reference points and indicators will be conducted based on a variety of assumptions, e.g. MSY based on biomass dynamic stock assessment models, and indicators such as Lopt ,L50 and Lmega for length-based methods. 
