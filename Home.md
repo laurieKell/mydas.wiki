@@ -4,7 +4,6 @@
 
 The overall aim is to develop and test a range of assessment models and methods to establish Maximum Sustainable Yield (MSY), or proxy MSY reference points across the spectrum of data-limited stocks. 
 
-Alex Tidd <<emperorfish@gmail.com>>, Laurence Kell <<laurie@kell.es>>, Coilin Minto <<coilin.minto@gmit.ie>> 
 
 # Tasks
 
