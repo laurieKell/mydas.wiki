@@ -1,12 +1,5 @@
 A number of example species and stocks were identified. The prioritisation and final choice of stocks was based on economic value, importance to the ecosystem, sensitivity to the impacts of fishing, availablity of data and other risks such as vulnerability, data availability, and significant by-catch. 
 
-
-
-To help with prioritisation a Productivity Susceptibility Analysis was conducted, following which 6 case studies were selected 
-
-[shiny application](http://35.177.86.42:3838/mydas/), 
-user: mydas, pwd:gmit1
-
 Estimates of [productivity](https://github.com/laurieKell/mydas/blob/master/tasks/task1/R/productivity.pdf) and [catchability](https://github.com/laurieKell/mydas/blob/master/tasks/task1/R/q.pdf)
   
 + Mollusc: North Irish Sea razor clam: Contact: Oliver Tully, Yves Reecht
